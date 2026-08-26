@@ -47,11 +47,13 @@ export default function ProcessSection() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.45, delay: index * 0.08 }}
-                  data-interactive
-                  data-levitate
-                  whileTap={{ scale: 0.985 }}
-                  className={`section-surface card-depth-strong p-5 md:p-6 relative overflow-hidden border bg-gradient-to-br shadow-lg ${bgColors[index % bgColors.length]}`}
+                  className="h-full"
                 >
+                  <div
+                    data-interactive
+                    data-levitate
+                    className={`section-surface card-depth-strong h-full p-5 md:p-6 relative overflow-hidden border bg-gradient-to-br shadow-lg ${bgColors[index % bgColors.length]}`}
+                  >
                   <div className={`absolute -top-3 right-4 text-7xl font-display font-bold select-none ${numColors[index % numColors.length]}`}>
                     {String(index + 1).padStart(2, '0')}
                   </div>
@@ -59,6 +61,7 @@ export default function ProcessSection() {
                     <div className={`mb-5 h-1 w-12 rounded-full ${barColors[index % barColors.length]}`} />
                     <h3 className="text-2xl font-semibold text-ivory/95">{step.title}</h3>
                     <p className="mt-3 text-sm text-stone/90 leading-relaxed font-medium">{step.details}</p>
+                  </div>
                   </div>
                 </motion.div>
               )

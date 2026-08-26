@@ -47,7 +47,7 @@ export default function ContactSection() {
         />
 
         <div className="mt-10 grid lg:grid-cols-2 gap-5">
-          <div className="section-surface p-6 md:p-8" data-levitate>
+          <div className="section-surface card-depth-strong p-6 md:p-8" data-levitate>
             <p className="text-xs uppercase tracking-[0.22em] text-gold-100">Office</p>
             <h3 className="mt-3 text-3xl md:text-4xl">Cityscape Consulting</h3>
             <p className="mt-5 text-stone/80 leading-relaxed flex gap-2">
@@ -80,7 +80,7 @@ export default function ContactSection() {
               aria-label="Open Cityscape Consulting on Google Maps"
               data-interactive
               data-levitate
-              className="mt-8 block rounded-2xl overflow-hidden border border-white/15 bg-white/5 hover:border-gold-100/40 transition-colors"
+              className="mt-8 block card-depth-strong rounded-2xl overflow-hidden border border-white/15 bg-white/5 hover:border-gold-100/40 transition-colors"
             >
               <div className="px-4 py-3 border-b border-white/10 flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2 text-sm text-stone/80">
@@ -99,7 +99,7 @@ export default function ContactSection() {
             </a>
           </div>
 
-          <form className="section-surface p-6 md:p-8" data-levitate onSubmit={handleSubmit}>
+          <form className="section-surface card-depth-strong p-6 md:p-8" data-levitate onSubmit={handleSubmit}>
             <div className="grid sm:grid-cols-2 gap-4">
               <label className="text-sm">
                 Full Name

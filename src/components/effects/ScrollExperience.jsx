@@ -64,28 +64,48 @@ export default function ScrollExperience() {
 
     if (!media.matches || reduceMotion.matches) return
 
-    const elements = Array.from(document.querySelectorAll(':is([data-levitate], .section-surface, .glass)'))
-    if (!elements.length) return
+    const levitateSelector = '[data-levitate], .section-surface, .glass'
+    const neutral = { rotateX: 0, rotateY: 0, shiftX: 0, shiftY: 0, glowX: 50, glowY: 50 }
 
-    const cleanupFns = []
+    // State lives per element in a WeakMap so cards mounted later (filtered
+    // projects, the gallery modal, the chat panel) tilt without any re-binding.
+    const states = new WeakMap()
+    let hovered = []
+    let pendingEvent = null
+    let frameId = null
+    let animationFrame = null
 
-    elements.forEach((element) => {
-      let frameId = null
-      let animationFrame = null
-      const current = { rotateX: 0, rotateY: 0, shiftX: 0, shiftY: 0, glowX: 50, glowY: 50 }
-      const target = { rotateX: 0, rotateY: 0, shiftX: 0, shiftY: 0, glowX: 50, glowY: 50 }
-
-      const reset = () => {
-        element.style.setProperty('--tilt-x', '0deg')
-        element.style.setProperty('--tilt-y', '0deg')
-        element.style.setProperty('--shift-x', '0px')
-        element.style.setProperty('--shift-y', '0px')
-        element.style.setProperty('--glow-x', '50%')
-        element.style.setProperty('--glow-y', '50%')
+    const stateFor = (element) => {
+      let state = states.get(element)
+      if (!state) {
+        state = { current: { ...neutral }, target: { ...neutral } }
+        states.set(element, state)
       }
+      return state
+    }
 
-      const animate = () => {
-        const easing = 0.14
+    const write = (element, values) => {
+      element.style.setProperty('--tilt-x', `${values.rotateX.toFixed(2)}deg`)
+      element.style.setProperty('--tilt-y', `${values.rotateY.toFixed(2)}deg`)
+      element.style.setProperty('--shift-x', `${values.shiftX.toFixed(2)}px`)
+      element.style.setProperty('--shift-y', `${values.shiftY.toFixed(2)}px`)
+      element.style.setProperty('--glow-x', `${values.glowX.toFixed(1)}%`)
+      element.style.setProperty('--glow-y', `${values.glowY.toFixed(1)}%`)
+    }
+
+    const release = (element) => {
+      const state = stateFor(element)
+      Object.assign(state.current, neutral)
+      Object.assign(state.target, neutral)
+      write(element, neutral)
+    }
+
+    const animate = () => {
+      const easing = 0.14
+      let moving = false
+
+      hovered.forEach((element) => {
+        const { current, target } = stateFor(element)
 
         current.rotateX += (target.rotateX - current.rotateX) * easing
         current.rotateY += (target.rotateY - current.rotateY) * easing
@@ -94,80 +114,92 @@ export default function ScrollExperience() {
         current.glowX += (target.glowX - current.glowX) * easing
         current.glowY += (target.glowY - current.glowY) * easing
 
-        element.style.setProperty('--tilt-x', `${current.rotateX.toFixed(2)}deg`)
-        element.style.setProperty('--tilt-y', `${current.rotateY.toFixed(2)}deg`)
-        element.style.setProperty('--shift-x', `${current.shiftX.toFixed(2)}px`)
-        element.style.setProperty('--shift-y', `${current.shiftY.toFixed(2)}px`)
-        element.style.setProperty('--glow-x', `${current.glowX.toFixed(1)}%`)
-        element.style.setProperty('--glow-y', `${current.glowY.toFixed(1)}%`)
+        write(element, current)
 
-        const isMoving =
+        if (
           Math.abs(target.rotateX - current.rotateX) > 0.02 ||
           Math.abs(target.rotateY - current.rotateY) > 0.02 ||
           Math.abs(target.shiftX - current.shiftX) > 0.02 ||
           Math.abs(target.shiftY - current.shiftY) > 0.02 ||
           Math.abs(target.glowX - current.glowX) > 0.05 ||
           Math.abs(target.glowY - current.glowY) > 0.05
-
-        if (isMoving) {
-          animationFrame = requestAnimationFrame(animate)
-        } else {
-          animationFrame = null
+        ) {
+          moving = true
         }
-      }
-
-      const startAnimation = () => {
-        if (!animationFrame) {
-          animationFrame = requestAnimationFrame(animate)
-        }
-      }
-
-      const update = (event) => {
-        if (frameId) cancelAnimationFrame(frameId)
-
-        frameId = requestAnimationFrame(() => {
-          const rect = element.getBoundingClientRect()
-          const px = (event.clientX - rect.left) / rect.width
-          const py = (event.clientY - rect.top) / rect.height
-
-          target.rotateY = (px - 0.5) * 12
-          target.rotateX = (0.5 - py) * 10
-          target.shiftX = (px - 0.5) * 10
-          target.shiftY = (py - 0.5) * 8
-          target.glowX = px * 100
-          target.glowY = py * 100
-
-          startAnimation()
-        })
-      }
-
-      const handleLeave = () => {
-        if (frameId) cancelAnimationFrame(frameId)
-
-        target.rotateX = 0
-        target.rotateY = 0
-        target.shiftX = 0
-        target.shiftY = 0
-        target.glowX = 50
-        target.glowY = 50
-        startAnimation()
-      }
-
-      reset()
-      element.addEventListener('pointermove', update)
-      element.addEventListener('pointerleave', handleLeave)
-
-      cleanupFns.push(() => {
-        if (frameId) cancelAnimationFrame(frameId)
-        if (animationFrame) cancelAnimationFrame(animationFrame)
-        element.removeEventListener('pointermove', update)
-        element.removeEventListener('pointerleave', handleLeave)
-        reset()
       })
-    })
+
+      animationFrame = moving ? requestAnimationFrame(animate) : null
+    }
+
+    const startAnimation = () => {
+      if (!animationFrame) {
+        animationFrame = requestAnimationFrame(animate)
+      }
+    }
+
+    const processPointer = (event) => {
+      if (!event) return
+
+      // Nested surfaces (a chip inside a panel) are all hovered at once, so the
+      // whole ancestor chain is driven, each from its own bounding box.
+      const chain = []
+      let node = event.target instanceof Element ? event.target : null
+
+      while (node) {
+        if (node.matches(levitateSelector)) chain.push(node)
+        node = node.parentElement
+      }
+
+      hovered.forEach((element) => {
+        if (!chain.includes(element)) release(element)
+      })
+      hovered = chain
+
+      chain.forEach((element) => {
+        const rect = element.getBoundingClientRect()
+        if (!rect.width || !rect.height) return
+
+        const px = (event.clientX - rect.left) / rect.width
+        const py = (event.clientY - rect.top) / rect.height
+        const { target } = stateFor(element)
+
+        target.rotateY = (px - 0.5) * 12
+        target.rotateX = (0.5 - py) * 10
+        target.shiftX = (px - 0.5) * 10
+        target.shiftY = (py - 0.5) * 8
+        target.glowX = px * 100
+        target.glowY = py * 100
+      })
+
+      if (chain.length) startAnimation()
+    }
+
+    const handleMove = (event) => {
+      pendingEvent = event
+      if (frameId) return
+
+      frameId = requestAnimationFrame(() => {
+        frameId = null
+        processPointer(pendingEvent)
+      })
+    }
+
+    const handleLeave = () => {
+      hovered.forEach(release)
+      hovered = []
+    }
+
+    document.addEventListener('pointermove', handleMove, { passive: true })
+    document.addEventListener('pointerleave', handleLeave)
+    window.addEventListener('blur', handleLeave)
 
     return () => {
-      cleanupFns.forEach((cleanup) => cleanup())
+      if (frameId) cancelAnimationFrame(frameId)
+      if (animationFrame) cancelAnimationFrame(animationFrame)
+      document.removeEventListener('pointermove', handleMove)
+      document.removeEventListener('pointerleave', handleLeave)
+      window.removeEventListener('blur', handleLeave)
+      handleLeave()
     }
   }, [])
 

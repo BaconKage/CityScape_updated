@@ -29,9 +29,8 @@ export default function AboutSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="section-surface card-depth-strong p-6 md:p-8"
-            data-levitate
           >
+            <div className="section-surface card-depth-strong p-6 md:p-8" data-levitate>
             <p className="text-sm uppercase tracking-[0.24em] text-gold-100">Cityscape in 40 seconds</p>
             <h3 className="mt-4 text-3xl md:text-4xl leading-tight">
               Boutique mandate consulting for visible, faster growth
@@ -53,16 +52,19 @@ export default function AboutSection() {
                 </p>
               ))}
             </div>
+            </div>
           </motion.div>
 
           <motion.div
-            data-interactive
-            data-levitate
             initial={{ opacity: 0, x: 24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
-            className="section-surface card-depth-strong relative min-h-[320px] overflow-hidden"
           >
+            <div
+              className="section-surface card-depth-strong relative min-h-[320px] overflow-hidden"
+              data-interactive
+              data-levitate
+            >
             <AdaptiveImage
               src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1400&q=80"
               alt="Modern luxury residential building exterior"
@@ -78,6 +80,7 @@ export default function AboutSection() {
                 </p>
               </div>
             </div>
+            </div>
           </motion.div>
         </div>
 
@@ -86,9 +89,9 @@ export default function AboutSection() {
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="section-surface card-depth-strong p-6 md:p-8"
-            data-levitate
+            className="h-full"
           >
+            <div className="section-surface card-depth-strong h-full p-6 md:p-8" data-levitate>
             <p className="text-sm uppercase tracking-[0.24em] text-gold-100">Execution Framework</p>
             <h4 className="mt-3 text-2xl md:text-3xl font-semibold">Execution model</h4>
             <div className="mt-5 grid gap-3">
@@ -103,6 +106,7 @@ export default function AboutSection() {
                 </div>
               ))}
             </div>
+            </div>
           </motion.div>
 
           <motion.div
@@ -110,9 +114,9 @@ export default function AboutSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.08 }}
-            className="section-surface card-depth-strong p-6 md:p-8"
-            data-levitate
+            className="h-full"
           >
+            <div className="section-surface card-depth-strong h-full p-6 md:p-8" data-levitate>
             <p className="text-sm uppercase tracking-[0.24em] text-gold-100">Lead Engine</p>
             <h4 className="mt-3 text-2xl md:text-3xl font-semibold">How leads are generated</h4>
             <p className="mt-3 text-stone/80 leading-relaxed">{aboutData.leadGeneration.approach}</p>
@@ -126,6 +130,7 @@ export default function AboutSection() {
                   <span className="text-gold-100">-</span> {item}
                 </div>
               ))}
+            </div>
             </div>
           </motion.div>
         </div>

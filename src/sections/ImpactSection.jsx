@@ -27,7 +27,7 @@ export default function ImpactSection() {
             <div
               key={item.label}
               data-levitate
-              className={`rounded-2xl p-6 text-center border backdrop-blur-xl transition-transform hover:-translate-y-1 duration-300 relative overflow-hidden ${blocks[index % blocks.length]}`}
+              className={`card-depth-strong rounded-2xl p-6 text-center border backdrop-blur-xl relative overflow-hidden ${blocks[index % blocks.length]}`}
             >
               <AnimatedCounter value={item.value} label={item.label} suffix="+" />
             </div>

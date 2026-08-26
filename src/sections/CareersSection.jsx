@@ -54,7 +54,7 @@ export default function CareersSection() {
             {careerOpenings.map((opening) => (
               <div
                 key={opening.title}
-                className="section-surface p-6 md:p-7 bg-gradient-to-br from-white/6 via-white/4 to-rust-500/8"
+                className="section-surface card-depth-strong p-6 md:p-7 bg-gradient-to-br from-white/6 via-white/4 to-rust-500/8"
                 data-levitate
               >
                 <div className="flex flex-wrap items-center gap-3">
@@ -77,7 +77,7 @@ export default function CareersSection() {
             ))}
           </div>
 
-          <form className="section-surface p-6 md:p-8" data-levitate onSubmit={handleSubmit}>
+          <form className="section-surface card-depth-strong p-6 md:p-8" data-levitate onSubmit={handleSubmit}>
             <p className="text-sm uppercase tracking-[0.22em] text-gold-100">Apply on WhatsApp</p>
             <h3 className="mt-3 text-2xl md:text-3xl">Send your profile directly</h3>
             <p className="mt-3 text-stone/78 leading-relaxed">

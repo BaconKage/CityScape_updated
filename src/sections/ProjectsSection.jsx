@@ -156,9 +156,7 @@ function ProjectCard({ project, onViewProject }) {
       tabIndex={0}
       data-interactive
       data-levitate
-      whileTap={{ scale: 0.995 }}
-      transition={{ type: 'spring', stiffness: 250, damping: 22 }}
-      className="group relative overflow-hidden rounded-3xl border border-white/10 bg-charcoal/60 cursor-pointer"
+      className="group card-depth-strong relative overflow-hidden rounded-3xl border border-white/10 bg-charcoal/60 cursor-pointer"
       onKeyDown={(event) => {
         if (event.key === 'Enter' || event.key === ' ') {
           event.preventDefault()
@@ -263,7 +261,7 @@ export default function ProjectsSection() {
         </div>
 
         {filteredProjects.length === 0 ? (
-          <div className="mt-14 text-center section-surface p-8">
+          <div className="mt-14 text-center section-surface card-depth-strong p-8">
             <p className="text-stone/85">No projects for this filter. Select another category.</p>
           </div>
         ) : activeFilter === 'All' ? (

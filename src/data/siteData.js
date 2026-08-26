@@ -280,45 +280,6 @@ export const projects = [
     highlights: ['Early-stage demand building before launch.', 'Partnership-first lead generation and buyer handling.'],
     gallery: ['/images/projects/wilderwood%20by%20reozone.jpeg', '/images/projects/wilderwood1.jpeg', '/images/projects/wilderwood2.jpeg'],
   },
-  {
-    title: 'Hillside Harmony',
-    location: 'Foot Hills of Nandi, Bengaluru',
-    category: 'Residential',
-    status: 'Ongoing Projects',
-    type: 'Luxury',
-    image: '/images/projects/hillside_main.jpeg',
-    description:
-      'Lands and luxury-format homes with elevated lifestyle messaging and conversion-ready sales enablement.',
-    configuration: '4 BHK',
-    unitSize: 'North facing 3015 sq.ft, East facing 3060 sq.ft',
-    totalLand: '~4 Acres',
-    highlights: ['Nature-led premium positioning with high visual engagement.', 'Targeted campaign sequencing for buyer trust and conversions.'],
-    gallery: [
-      '/images/projects/hillside_main.jpeg',
-      '/images/projects/hillside1.jpeg',
-      '/images/projects/hillside2.jpeg',
-      '/images/projects/hillside3.jpeg',
-    ],
-  },
-  {
-    title: 'Stellar Heights by Jankal Group',
-    location: 'Sarjapur - Attibele Road (Billapura Cross), Bengaluru',
-    category: 'Residential',
-    status: 'Ongoing Projects',
-    type: 'Luxury',
-    image: '/images/projects/stellar%20heights%20by%20jankal%20group%20.jpeg',
-    description:
-      'Premium towers crafted for differentiated positioning and strong pre-launch demand pull.',
-    configuration: '2.5 BHK & 3 BHK',
-    unitSize: '~1150 - 1595 sq.ft',
-    towers: '1 Tower',
-    totalLand: '~2.05 Acres',
-    highlights: ['Premium launch narrative with market-grade visual systems.', 'Balanced channel mix for broader qualified pipeline.'],
-    gallery: [
-      '/images/projects/stellar%20heights%20by%20jankal%20group%20.jpeg',
-      '/images/projects/stellar2.jpeg',
-    ],
-  },
 ]
 
 export const partners = [
@@ -544,10 +505,10 @@ export const chatFAQ = [
   {
     question: 'What projects are featured?',
     answers: [
-      'Our featured showcase currently highlights: FortJala by Nester Homes, Artismo Millionaire Tower, Wilderwood by Reozone, Hillside Harmony, and Stellar Heights by Jankal Group.',
+      'Our featured showcase currently highlights: FortJala by Nester Homes, Artismo Millionaire Tower, and Wilderwood by Reozone.',
       'Each listing includes location, configuration, and launch details.',
     ],
-    keywords: ['featured', 'projects', 'artismo', 'fortjala', 'wilderwood', 'hillside', 'stellar', 'what projects', 'current projects'],
+    keywords: ['featured', 'projects', 'artismo', 'fortjala', 'wilderwood', 'what projects', 'current projects'],
     showContact: false,
   },
   {

@@ -21,7 +21,7 @@ export default function FAQSection() {
             return (
               <div
                 key={faq.question}
-                className="section-surface p-5 md:p-6"
+                className="section-surface card-depth-strong p-5 md:p-6"
                 data-levitate
               >
                 <button
