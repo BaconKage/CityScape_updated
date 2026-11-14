@@ -122,7 +122,7 @@ export const aboutData = {
         'Expert in pricing discipline and high-intent buyer conversion.',
         'Drives execution-first partnerships and market positioning.',
       ],
-      profile: 'https://www.linkedin.com/in/mahesh-s-wadhwa-56420818',
+      profile: 'https://www.linkedin.com/in/maheshswadhwa/',
     },
     {
       name: 'Viju Devaiah',
@@ -464,7 +464,7 @@ export const socialLinks = [
   },
   {
     platform: 'LinkedIn',
-    url: 'https://www.linkedin.com/company/103331236/admin/dashboard/',
+    url: 'https://www.linkedin.com/company/103331236/',
     icon: 'Linkedin',
   },
   {
