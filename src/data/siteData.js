@@ -208,6 +208,29 @@ export const projectFilters = [
 
 export const projects = [
   {
+    title: 'Anandavana Farm Villa by JC Estate',
+    location: 'Off Doddaballapura, Near Thondebhavi',
+    category: 'Residential',
+    status: 'Ongoing Projects',
+    type: 'Luxury',
+    image: '/images/projects/anandavana-main.webp',
+    description:
+      'A gated farm villa community set in green surroundings, with landscaped plots, fruit-bearing trees, and a clubhouse lifestyle beyond the villa.',
+    configuration: 'Farm Villa Plots (6400 - 10000 sq.ft)',
+    totalLand: '~10 Acres',
+    towers: '54 Farm Villas',
+    highlights: [
+      'Every villa landscaped with fruit-bearing trees, flowering gardens, and medicinal plants.',
+      'Clubhouse with swimming pool and outdoor dining spaces.',
+    ],
+    gallery: [
+      '/images/projects/anandavana-main.webp',
+      '/images/projects/anandavana-masterplan.webp',
+      '/images/projects/anandavana-clubhouse.webp',
+      '/images/projects/anandavana-landscape.webp',
+    ],
+  },
+  {
     title: 'BRR North Excellency',
     location: 'Thanisandra Main Road, North Bangalore',
     category: 'Residential',
@@ -505,10 +528,10 @@ export const chatFAQ = [
   {
     question: 'What projects are featured?',
     answers: [
-      'Our featured showcase currently highlights: FortJala by Nester Homes, Artismo Millionaire Tower, and Wilderwood by Reozone.',
+      'Our featured showcase currently highlights: Anandavana Farm Villa by JC Estate, FortJala by Nester Homes, Artismo Millionaire Tower, and Wilderwood by Reozone.',
       'Each listing includes location, configuration, and launch details.',
     ],
-    keywords: ['featured', 'projects', 'artismo', 'fortjala', 'wilderwood', 'what projects', 'current projects'],
+    keywords: ['featured', 'projects', 'anandavana', 'farm villa', 'artismo', 'fortjala', 'wilderwood', 'what projects', 'current projects'],
     showContact: false,
   },
   {
