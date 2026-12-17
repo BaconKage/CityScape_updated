@@ -210,6 +210,7 @@ export const projects = [
   {
     title: 'Anandavana Farm Villa by JC Estate',
     location: 'Off Doddaballapura, Near Thondebhavi',
+    tagline: 'Off Doddaballapur Road , fully furnished 2500sft premium Villas with landscaping !',
     category: 'Residential',
     status: 'Ongoing Projects',
     type: 'Luxury',
@@ -293,7 +294,8 @@ export const projects = [
     title: 'Wilderwood by Reozone',
     location: 'Kumbalgodu / Gerupalya, Mysore Road (Near Kengeri, Bangalore), Bengaluru',
     category: 'Residential',
-    status: 'Ongoing Projects',
+    status: 'Completed Projects',
+    displayStatus: 'Sold Out',
     type: 'Investment',
     image: '/images/projects/wilderwood%20by%20reozone.jpeg',
     description:

@@ -65,6 +65,7 @@ function ProjectGalleryModal({ project, onClose }) {
             <p className="text-xs uppercase tracking-[0.16em] text-gold-100">Project Portfolio</p>
             <h3 className="mt-2 text-2xl">{project.title}</h3>
             <p className="mt-1 text-sm text-stone/85">{project.location}</p>
+            {project.tagline ? <p className="mt-1 text-sm text-gold-100">{project.tagline}</p> : null}
           </div>
 
           <button
@@ -182,6 +183,7 @@ function ProjectCard({ project, onViewProject }) {
         <p className="text-xs uppercase text-gold-100 tracking-[0.2em]">{project.category}</p>
         <h3 className="mt-2 text-2xl">{project.title}</h3>
         <p className="text-sm text-stone/80 mt-1">{project.location}</p>
+        {project.tagline ? <p className="text-sm text-gold-100 mt-1">{project.tagline}</p> : null}
         <div className="mt-3 text-xs text-stone/80 leading-relaxed">
           {project.configuration ? <p>{project.configuration}</p> : null}
           {project.totalLand ? <p>Total Land: {project.totalLand}</p> : null}
